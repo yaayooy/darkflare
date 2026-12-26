@@ -1,0 +1,36 @@
+services:
+  darkflare-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+    image: darkflare-server:local
+    container_name: darkflare-server
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    command:
+      - "-o"
+      - "https://0.0.0.0:8443"
+      - "-c"
+      - "/certs/cert.pem"
+      - "-k"
+      - "/certs/key.pem"
+      - "-override-dest"
+      - "${DARKFLARE_DEST:?Set DARKFLARE_DEST in .env}"
+    volumes:
+      - ./certs:/certs:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - darkflare
+
+networks:
+  darkflare:
+    driver: bridge
