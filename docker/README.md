@@ -60,8 +60,8 @@ valid.
 
 - Set `DARKFLARE_DEST` to one specific trusted TCP service. Avoid a public,
   user-controlled destination; this would turn the server into an open TCP relay.
-- The example `192.168.2.222:22` is only an example for a NAS SSH target. Do not
-  use it unless that is explicitly the service you intend to make reachable.
+- The configured destination for this deployment is `192.168.2.222:2222`. Ensure
+  this is the intended service and that the port is reachable from the container.
 - Do not enable `-allow-direct` in production.
 - Do not enable `-debug` when using credentials: the current source logs the
   expected Basic Auth password in debug mode.
